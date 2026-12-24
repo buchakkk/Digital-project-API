@@ -36,11 +36,14 @@ builder.Services.AddHttpClient<CalculationService>();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("Netlify", policy =>
-        policy.WithOrigins("https://digitalcost.netlify.app")
-              .AllowAnyHeader()
-              .AllowAnyMethod());
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins(
+            "https://digitalcost.netlify.app",
+            "https://digital-project-api.onrender.com")
+        .AllowAnyHeader()
+        .AllowAnyMethod());
 });
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -50,7 +53,7 @@ if (app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
-app.UseCors("Netlify");
+app.UseCors("Frontend");
 app.MapControllers();
 
 app.Run();
