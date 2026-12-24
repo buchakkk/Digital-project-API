@@ -94,6 +94,14 @@ namespace DigitalProjectAPI.Controllers
                     message = ex.Message
                 });
             }
+            catch (InvalidCastException)
+            {
+                return BadRequest(new
+                {
+                    message = "Ошибка формата данных Excel. " +
+                              "Проверьте числовые значения в таблице."
+                });
+            }
 
             // Выполнение финансового расчёта
             var result =

@@ -64,16 +64,20 @@ namespace DigitalProjectAPI.Services
 
         private void CheckNumber(IXLCell cell)
         {
-            if (cell.DataType != XLDataType.Number)
+            string address =
+                $"Лист «{cell.Worksheet.Name}», ячейка {cell.Address}";
+
+            if (cell.DataType != XLDataType.Number ||
+                !cell.TryGetValue<decimal>(out var value))
             {
                 throw new InvalidDataException(
-                    $"Ячейка {cell.Address} должна содержать число.");
+                    $"{address}: необходимо ввести число.");
             }
 
-            if (cell.GetDouble() < 0)
+            if (value < 0)
             {
                 throw new InvalidDataException(
-                    $"Ячейка {cell.Address} содержит отрицательное число.");
+                    $"{address}: отрицательные значения запрещены.");
             }
         }
 
@@ -107,6 +111,8 @@ namespace DigitalProjectAPI.Services
 
             foreach (var row in expensesSheet.RowsUsed().Skip(1))
             {
+                CheckNumber(row.Cell(2));
+
                 request.Expenses.Add(new AdditionalExpense
                 {
                     Name = row.Cell(1).GetString(),
@@ -118,6 +124,9 @@ namespace DigitalProjectAPI.Services
             // Параметры
             var parametersSheet =
                 workbook.Worksheet("Параметры");
+
+            CheckNumber(parametersSheet.Cell("A2"));
+            CheckNumber(parametersSheet.Cell("B2"));
 
             request.DesiredProfit =
                 parametersSheet.Cell("A2").GetValue<decimal>();

@@ -34,6 +34,13 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddTransient<ExcelService>();
 builder.Services.AddHttpClient<CalculationService>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Netlify", policy =>
+        policy.WithOrigins("https://digitalcost.netlify.app")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -43,6 +50,7 @@ if (app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+app.UseCors("Netlify");
 app.MapControllers();
 
 app.Run();
