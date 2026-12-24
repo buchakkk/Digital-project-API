@@ -39,7 +39,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy =>
         policy.WithOrigins(
             "https://digitalcost.netlify.app",
-            "https://digital-project-api.onrender.com")
+            "https://digital-cost-frontend.onrender.com")
         .AllowAnyHeader()
         .AllowAnyMethod());
 });
